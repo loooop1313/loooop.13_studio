@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOOOOP 整合行銷團隊 | 世新公廣第33屆畢業製作</title>
+    <style>
+        :root {
+            --brand-blue: #1d50c3;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f8f9fa;
+            --border-color: #e9ecef;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif; color: var(--dark-gray); line-height: 1.6; background-color: #fff; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 80px 0; border-bottom: 1px solid var(--border-color); }
+
+        /* 標題樣式 */
+        .section-tag { color: var(--brand-blue); font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+        .section-title { font-size: 32px; font-weight: 800; margin-bottom: 40px; color: var(--dark-gray); }
+
+        /* Hero 主視覺區塊 */
+        .hero { background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%); padding: 120px 0 80px; text-align: center; }
+        .hero h1 { font-size: 48px; font-weight: 900; color: var(--brand-blue); margin-bottom: 1px; }
+        .hero h2 { font-size: 48px; font-weight: 900; color: var(--brand-blue); margin-bottom: 1px; }
+        .hero p { font-size: 20px; color: #555; max-width: 600px; margin: 0 auto 30px; }
+        .badge { display: inline-block; background: var(--brand-blue); color: #fff; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+
+        /* 團隊優勢 */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: var(--light-gray); border-left: 4px solid var(--brand-blue); padding: 30px; border-radius: 8px; }
+        .feature-card h3 { font-size: 20px; color: var(--brand-blue); margin-bottom: 12px; }
+        .feature-card p { color: #666; font-size: 15px; }
+
+        /* 服務內容 */
+        .service-intro { font-size: 18px; font-weight: 600; color: var(--brand-blue); margin-bottom: 30px; text-align: center; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .service-card { border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; text-align: center; transition: 0.3s; }
+        .service-card:hover { border-color: var(--brand-blue); box-shadow: 0 10px 20px rgba(29,80,195,0.1); }
+        .service-header { background: var(--brand-blue); color: #fff; padding: 15px; font-weight: 700; }
+        .service-body { padding: 20px; color: #555; font-size: 15px; }
+        .service-body ul { list-style: none; }
+        .service-body li { margin-bottom: 8px; }
+
+        /* 團隊成員 */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 25px; }
+        .member-card { text-align: center; border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+        .member-img { width: 100%; height: 200px; object-fit: cover; border-radius: 6px; background-color: #eee; margin-bottom: 12px; }
+        .member-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .member-title { font-size: 13px; color: var(--brand-blue); font-weight: 600; margin-bottom: 8px; }
+        .member-tags { font-size: 12px; color: #777; margin-bottom: 10px; }
+        .member-email { font-size: 11px; color: #666; word-break: break-all; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border-color); }
+        .member-email a { color: var(--brand-blue); text-decoration: none; font-weight: 600; }
+        .member-email a:hover { text-decoration: underline; }
+
+        /* 白色外框外層通用容器 */
+        .white-box-container {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+
+        .white-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--brand-blue);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+        .white-box-header h3 {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .white-box-header h3::before {
+            content: "|";
+            color: var(--brand-blue);
+            font-size: 28px;
+            font-weight: 900;
+        }
+        .white-box-header .brand-tag {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--brand-blue);
+        }
+
+        /* 實作案例簡介樣式 */
+        .case-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--brand-blue);
+            margin-bottom: 24px;
+        }
+        .case-title a {
+            color: var(--brand-blue);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        
+        .case-content-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        @media (max-width: 768px) {
+            .case-content-grid { grid-template-columns: 1fr; }
+        }
+
+        .case-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .case-img-box {
+            width: 100%;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .case-img-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .case-links {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-left: 4px;
+        }
+        .case-links a {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--brand-blue);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+        .case-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .case-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* 標題與內文顏色區分設定 */
+        .case-point h4 {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--brand-blue);
+            margin-bottom: 4px;
+        }
+        .case-point p {
+            font-size: 15px;
+            font-weight: 400;
+            color: #555555;
+            line-height: 1.6;
+        }
+
+        /* 網格展示 */
+        .gallery-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item-info {
+            padding: 12px;
+            font-size: 13px;
+        }
+        .gallery-item-title {
+            font-weight: 800;
+            color: var(--dark-gray);
+            margin-bottom: 4px;
+        }
+        .gallery-item-sub {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .grid-5-cols {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+        @media (max-width: 992px) {
+            .grid-5-cols { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 576px) {
+            .grid-5-cols { grid-template-columns: repeat(2, 1fr); }
+        }
+        .gallery-caption {
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        /* 成效數據表格 */
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; }
+        th, td { padding: 14px; text-align: center; border: 1px solid var(--border-color); font-size: 14px; }
+        th { background: var(--brand-blue); color: #fff; font-weight: 600; }
+        tr:nth-child(even) { background-color: var(--light-gray); }
+        .table-note { font-size: 12px; color: #888; margin-top: 10px; }
+
+        /* 實績亮點 */
+        .stats-highlight { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px; text-align: center; }
+        .stat-box { background: var(--light-gray); padding: 25px; border-radius: 8px; }
+        .stat-number { font-size: 32px; font-weight: 800; color: var(--brand-blue); }
+        .stat-label { font-size: 14px; color: #666; margin-top: 5px; }
+
+        /* 聯絡資訊區塊樣式 */
+        .contact-box { background: var(--light-gray); border: 2px solid var(--brand-blue); border-radius: 12px; padding: 40px; max-width: 800px; margin: 0 auto; }
+        .contact-header { border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 25px; text-align: center; }
+        .contact-header h3 { font-size: 24px; color: var(--brand-blue); margin-bottom: 5px; }
+        .contact-header p { font-size: 18px; font-weight: 600; color: var(--dark-gray); }
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .info-item { background: #fff; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .info-item h4 { font-size: 14px; color: #777; margin-bottom: 8px; }
+        .link-btn { color: var(--brand-blue); text-decoration: none; font-weight: 700; font-size: 16px; transition: 0.2s; }
+        .link-btn:hover { text-decoration: underline; opacity: 0.8; }
+
+        footer { background: var(--dark-gray); color: #fff; text-align: center; padding: 40px 0; font-size: 14px; }
+        footer a { color: #fff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <!-- Hero 主視覺 -->
+   <header class="hero">
+        <div class="container" style="display: flex; flex-direction: column; align-items: center; gap: 16px;">
+            
+            <!-- 上方 Logo 容器 -->
+            <div class="header-logo" style="margin-bottom: 3px; display: flex; align-items: center; justify-content: center;">
+                <img src="https://lh3.googleusercontent.com/d/1T5Ztdp5t_qvYmeHNxjbUJK9qeHW29EDJ" 
+                     alt="世新大學公廣系 Logo" 
+                     style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            </div>
+
+            <!-- 膠囊標籤 -->
+            <div>
+                <span class="badge">第33屆 世新大學公共關係暨廣告學系 畢業製作</span>
+            </div>
+
+            <h1>LOOOOP 整合行銷團隊</h1>
+            <p>【Loop 不只是迴圈，是行銷效益的無限次方】</p>
+        </div>
+    </header>
+
+    <!-- 1. 團隊優勢 -->
+    <section>
+        <div class="container">
+            <div class="section-tag">Core Strengths</div>
+            <h2 class="section-title">我們的團隊優勢</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>跨領域整合能力</h3>
+                    <p>成員具備紮實的企劃、創意與視覺設計基礎，更融合新聞專業素養與影音製作等多項全方位技能。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>社群影音高度敏感</h3>
+                    <p>精準掌握新媒體生態，靈活運用圖文與短影音搭配，創造高互動率的社群話題與受眾連結。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>深耕 Z 世代流行趨勢</h3>
+                    <p>不單仰賴數據分析，身為原生大學生族群，我們能最直接地接觸並深入洞察年輕世代的真實需求。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. 服務內容 -->
+    <section>
+        <div class="container">
+            <div class="section-tag">Services</div>
+            <h2 class="section-title">服務內容</h2>
+            <p class="service-intro">根據貴公司需求與團隊市場分析，量身打造客製化的整合行銷企劃</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">企劃執行</div>
+                    <div class="service-body">
+                        <ul>
+                            <li>創意策略擬定</li>
+                            <li>線上/線下活動設計</li>
+                            <li>預算規劃與控管</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">圖文設計</div>
+                    <div class="service-body">
+                        <ul>
+                            <li>數位視覺設計</li>
+                            <li>品牌周邊開發</li>
+                            <li>平面視覺美學</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">社群影音</div>
+                    <div class="service-body">
+                        <ul>
+                            <li>社群平台規劃經營</li>
+                            <li>短影音企劃與剪輯</li>
+                            <li>數據分析與成效追蹤</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-header">成果展現</div>
+                    <div class="service-body">
+                        <ul>
+                            <li>校園深度宣傳</li>
+                            <li>實體展覽與策展</li>
+                            <li>系列主題週邊</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 團隊成員介紹 -->
+    <section>
+        <div class="container">
+            <div class="section-tag">Our Team</div>
+            <h2 class="section-title">團隊夥伴</h2>
+            
+            <div class="team-grid">
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1XIWvxcVtES65yf5kCOllbtcsqWIn-gbl" alt="周珮鈺" class="member-img">
+                        <div class="member-name">周珮鈺</div>
+                        <div class="member-title">組長</div>
+                        <div class="member-tags">視覺統籌 / 企劃執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:zhou.py0497@gmail.com">zhou.py0497@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1eFpznAt_XHt_Q9fTkD7rveB9N0ywgQBj" alt="廖詠婕" class="member-img">
+                        <div class="member-name">廖詠婕</div>
+                        <div class="member-title">副組長</div>
+                        <div class="member-tags">企劃統籌 / 視覺執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:yongg9982@gmail.com">yongg9982@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1QKz4vfDpZYtLtbdDEm2Bk7ey7YejnRND" alt="曾思柔" class="member-img">
+                        <div class="member-name">曾思柔</div>
+                        <div class="member-tags">企劃創意 / 視覺執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:zoe011669@gmail.com">zoe011669@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1NhVgKbBR7ffhTyS9mzILipG5y2_AJ1uP" alt="彭宇婷" class="member-img">
+                        <div class="member-name">彭宇婷</div>
+                        <div class="member-tags">企劃創意</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:930927tiffany@gmail.com">930927tiffany@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1Mbf15iZUvfoc-gBoMuINwFgHFvnmylt4" alt="夏予哲" class="member-img">
+                        <div class="member-name">夏予哲</div>
+                        <div class="member-tags">企劃創意</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:Jerry082766@gmail.com">Jerry082766@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1lY5gmgqpAe0LtvNSvJCZgJjaBfsCQxHe" alt="吳仲凡" class="member-img">
+                        <div class="member-name">吳仲凡</div>
+                        <div class="member-tags">公關統籌 / 影音企劃</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:wuzhingfan@gmail.com">wuzhingfan@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1dkpUuVjqBB8gOOY0JVeDVEaS8U-k2lsg" alt="林郁芬" class="member-img">
+                        <div class="member-name">林郁芬</div>
+                        <div class="member-tags">公關小編 / 企劃執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:lineva0528@gmail.com">lineva0528@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1qAINr5TZiER-n_PcbMfnJv5qM88x7lPz" alt="劉承韋" class="member-img">
+                        <div class="member-name">劉承韋</div>
+                        <div class="member-tags">影音統籌 / 公關小編</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:liuc592@gmail.com">liuc592@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1UIYIXcyX3gQWpV8VFv3Bm4UPJccZbu8D" alt="劉芸㚬" class="member-img">
+                        <div class="member-name">劉芸㚬</div>
+                        <div class="member-tags">影音企劃 / 企劃執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:yunjyun93@gmail.com">yunjyun93@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1lOZZKen-7ztPp25MJSVAb2qKgdV2kQHS" alt="江品嫻" class="member-img">
+                        <div class="member-name">江品嫻</div>
+                        <div class="member-tags">公關執行 / 影音執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:salty.c1223@gmail.com">salty.c1223@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1I-WBckKWOuH-4p3KPmodO50e1Wt1wTO2" alt="劉子謙" class="member-img">
+                        <div class="member-name">劉子謙</div>
+                        <div class="member-tags">財務統籌 / 公關執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:ericliu940307@gmail.com">ericliu940307@gmail.com</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1d3ip-ArYY_pk61u2_MWRJB1prpBj55PB" alt="周立恆" class="member-img">
+                        <div class="member-name">周立恆</div>
+                        <div class="member-tags">公關執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:A112050188@mail.shu.edu.tw">A112050188@mail.shu.edu.tw</a></div>
+                </div>
+                <div class="member-card">
+                    <div>
+                        <img src="https://lh3.googleusercontent.com/d/1-ihK-PO5o6dAVh50MmAnanS3s1fvxgz3" alt="曹愛" class="member-img">
+                        <div class="member-name">曹愛</div>
+                        <div class="member-tags">影音執行</div>
+                    </div>
+                    <div class="member-email">MAIL: <a href="mailto:rhema940320@gmail.com">rhema940320@gmail.com</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 實作案例簡介 -->
+    <section>
+        <div class="container">
+            <div class="section-tag">Case Studies</div>
+            <h2 class="section-title">實作案例簡介</h2>
+
+            <!-- 1. 跨領域創意整合案例 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>跨領域創意整合案例</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                <div class="case-title">網紅經濟與實務 - Asahi 朝日零糖質啤酒企劃案</div>
+                
+                <div class="case-content-grid">
+                    <div class="case-left-col">
+                        <div class="case-img-box">
+                            <img src="https://lh3.googleusercontent.com/d/1BP5TWSkuXa9B_bfgWko6hNHOGlXNIo1T" alt="Asahi 朝日零糖質啤酒企劃案">
+                        </div>
+                        <div class="case-links">
+                            <a href="https://drive.google.com/file/d/1CEgPbRwo7-sXg75cQ9QVctHfbiatVv9f/view?usp=drive_link" target="_blank">🔗 專案簡報連結 (點我點我)</a>
+                            <a href="https://www.youtube.com/shorts/m6NhXom1EdU" target="_blank">🔗 影片作品連結 (點我點我)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="case-details">
+                        <div class="case-point">
+                            <h4># USP定位與 Big Idea 發想</h4>
+                            <p>結合品牌賣點與消費者洞察，發展具傳播性的行銷概念。</p>
+                        </div>
+                        <div class="case-point">
+                            <h4># 消費者洞察與內容策略分析</h4>
+                            <p>從客群需求與社群趨勢切入，規劃具共鳴的品牌內容。</p>
+                        </div>
+                        <div class="case-point">
+                            <h4># KOL Radar 網紅社群平台分析</h4>
+                            <p>運用 KOL Radar 分析客群輪廓與互動數據，理解 KOL 行銷策略與合作方向。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>跨領域創意整合案例</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                <div class="case-title">GU 品牌社群策略洞察 - 美人祭整合行銷企劃</div>
+                
+                <div class="case-content-grid">
+                    <div class="case-left-col">
+                        <div class="case-img-box">
+                            <img src="https://lh3.googleusercontent.com/d/1ahZUs3w802WmQI4ErkrZSAHWLUUITvon" alt="GU 品牌社群策略洞察 - 美人祭整合行銷企劃">
+                        </div>
+                        <div class="case-links">
+                            <a href="https://drive.google.com/file/d/1PlcqbKTVJ_WsbhtfeUdR8dcvBkFSuLsf/view?usp=drive_link" target="_blank">🔗 專案簡報一連結 (點我點我)</a>
+                            <a href="https://drive.google.com/file/d/1c8ZLe91L6EPriz_BH3Y2GLwDEfFxbt3G/view?usp=drive_link" target="_blank">🔗 專案簡報二連結 (點我點我)</a>
+                            <a href="https://www.youtube.com/shorts/39Y802kGxJY" target="_blank">🔗 影片作品連結 (點我點我)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="case-details">
+                        <div class="case-point">
+                            <h4># UGC活動設計與社群互動規劃</h4>
+                            <p>從消費者需求與參與動機出發,設計提升品牌互動與內容擴散的社群活動機制。</p>
+                        </div>
+                        <div class="case-point">
+                            <h4># 品牌社群政策與競品跨平台分析</h4>
+                            <p>分析品牌社群經營策略與競品內容差異,觀察不同平台的溝通方式與客群定位。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 創意策略 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>創意策略</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                <div class="case-title">校園公關提案 - 今天給誰載</div>
+                
+                <div class="case-content-grid">
+                    <div class="case-left-col">
+                        <div class="case-img-box">
+                            <img src="https://lh3.googleusercontent.com/d/10HRr1VQGdrnaGFpuC5xIJbBR7WsZ_FSf" alt="創意策略案例圖片">
+                        </div>
+                        <div class="case-links">
+                            <a href="https://drive.google.com/file/d/1LGkJD95QH2-P3Ao7GlmmjDRgB4xHdtsK/view?usp=drive_link" target="_blank">🔗 專案簡報連結(點我點我)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="case-details">
+                        <div class="case-point">
+                            <h4># 司客雙向互動與遊戲化 UGC 企劃</h4>
+                            <p>從大眾運輸冰冷去人性化的痛點出發， 結合小卡活動與 LINE OA 抽卡機制，啟動乘客與司機的善意循環。</p>
+                        </div>
+                        <div class="case-point">
+                            <h4># 外部輿情數據洞察與品牌定位重塑 </h4>
+                            <p>針對負面事故聲量進行分析，診斷高壓勞動危機， 提出雙向共好核心策略，重塑駕駛為城市守護者職業尊榮感。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>創意策略</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                <div class="case-title">金犢獎 - 旺旺集團產品創新行銷企劃案</div>
+                
+                <div class="case-content-grid">
+                    <div class="case-left-col">
+                        <div class="case-img-box">
+                            <img src="https://lh3.googleusercontent.com/d/1KNuOb0coW0uo_9_WLUNZN7ObBiiMfoFr" alt="創意策略案例圖片">
+                        </div>
+                        <div class="case-links">
+                            <a href="https://drive.google.com/file/d/1zDsGsAaWcgTKZT2NrzLYHv86Ha1lm4gZ/view?usp=drive_link" target="_blank">🔗 專案簡報連結(點我點我)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="case-details">
+                        <div class="case-point">
+                            <h4># 跨世代情感行銷與IP重塑</h4>
+                            <p>從品牌痛點與消費者心智出發，運用角色創新與懷舊共鳴，為傳統零食賦予現代精神與情感價值。</p>
+                        </div>
+                        <div class="case-point">
+                            <h4># 虛實整合體驗與社群擴散</h4>
+                            <p>結合線上互動機制、KOL影響力與線下沉浸式展覽，打造高參與度與高討論聲量的全方位行銷生態系。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. YT影音製作 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>YT影音製作</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                <div class="case-title">papago - 夜市美食隨機挑戰實測</div>
+                
+                <div class="case-content-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch;">
+                    
+                    <!-- 左側欄位 -->
+                    <div class="case-left-col" style="display: grid; grid-template-rows: auto 1fr auto; gap: 16px;">
+                        <!-- 上：圖片區 -->
+                        <div class="case-img-box" style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #fff;">
+                            <img src="https://lh3.googleusercontent.com/d/1l7pGxOieA8d2dG9pC8yI-4a1DbthIWFR" alt="papago 夜市美食隨機挑戰實測" style="width: 100%; height: auto; display: block;">
+                        </div>
+                        
+                        <!-- 中：說明框 -->
+                        <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #1d50c3; font-size: 14px; color: #334155; line-height: 1.6; display: flex; flex-direction: column; justify-content: center; gap: 12px; box-sizing: border-box;">
+                            <div class="case-point">
+                                <h4 style="font-size: 16px; font-weight: 800; color: #1d50c3; margin-bottom: 4px;"># 任務機制與互動企劃</h4>
+                                <p style="font-size: 14px; font-weight: 400; color: #555; margin: 0;">用任務機制延伸美食遊戲，不單純只是美食介紹。</p>
+                            </div>
+                            <div class="case-point">
+                                <h4 style="font-size: 16px; font-weight: 800; color: #1d50c3; margin-bottom: 4px;"># 社群娛樂看點</h4>
+                                <p style="font-size: 14px; font-weight: 400; color: #555; margin: 0;">結合幽默與對抗元素，提升觀眾黏著度並製造影片看點。</p>
+                            </div>
+                        </div>
+
+                        <!-- 下：連結 -->
+                        <div class="case-links">
+                            <a href="https://www.youtube.com/@papago-6" target="_blank" style="font-size: 16px; font-weight: 800; color: #1d50c3; text-decoration: underline;">
+                                🔗 頻道傳送門 (點我前往 YouTube)
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 右側欄位 -->
+                    <div class="case-right-col" style="display: grid; grid-template-rows: auto 1fr auto; gap: 16px;">
+                        <!-- 上：圖片區 -->
+                        <div class="case-img-box" style="border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; background: #fff;">
+                            <img src="https://lh3.googleusercontent.com/d/10ig-g_cZRiA3eUUSMA65fS4L8DIv5r37" alt="YT 數據後台" style="width: 100%; height: auto; display: block;">
+                        </div>
+                        
+                        <!-- 中：數據框 -->
+                        <div style="background: #f8fafc; padding: 16px; border-radius: 8px; border-left: 4px solid #1d50c3; font-size: 14px; color: #334155; line-height: 1.8; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box;">
+                            <div style="font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 6px;">
+                                📊 數據統計期間：4/19(日)12:00 ~ 4/22(三)16:00
+                            </div>
+                            <div>• <strong>觀看次數：</strong>上下集加總觀看次數為將近 <span style="color: #1d50c3; text-decoration: underline; font-weight: 800;">500次</span></div>
+                            <div>• <strong>觀看時間：</strong>總計 <span style="color: #1d50c3; text-decoration: underline; font-weight: 800;">8.2小時</span></div>
+                            <div>• <strong>訂閱人數：</strong>總共有 <span style="color: #1d50c3; text-decoration: underline; font-weight: 800;">25位</span> 訂閱者</div>
+                        </div>
+
+                        <!-- 下：連結 -->
+                        <div class="case-links">
+                            <a href="https://drive.google.com/file/d/1_tHhzqkSsBP8GyHhZr0kx8vVGSuInUpu/view?usp=drive_link" target="_blank" style="font-size: 16px; font-weight: 800; color: #1d50c3; text-decoration: underline;">
+                                🔗 作品企劃簡報連結 (點我點我)
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 4. 廣告影音製作 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>廣告影音製作</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                <div class="case-title">商業廣告與形象短片製作</div>
+                
+                <div class="case-content-grid">
+                    <div class="case-left-col">
+                        <div class="case-img-box">
+                            <img src="https://lh3.googleusercontent.com/d/167J30-qzzeA3RGLKY7e0ON-F6163qFr5" alt="廣告影音製作">
+                        </div>
+                        <div class="case-links">
+                            <a href="https://drive.google.com/file/d/1ESuQmv5LhzvkF8NcfixX2qyj_2xCS_zm/view?usp=drive_link" target="_blank">🔗 廣告影片作品連結 (點我點我)</a>
+                        </div>
+                    </div>
+                    
+                    <div class="case-details">
+                        <div class="case-point">
+                            <h4># 商業廣告視覺風格設計</h4>
+                            <p>精準拿捏品牌調性，打造極具視覺震撼與節奏感的商業廣告短片。</p>
+                        </div>
+                        <div class="case-point">
+                            <h4># 橫式廣告腳本設計</h4>
+                            <p>針對產品、影音內容設計適合橋段編排。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 品牌識別設計 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>品牌識別設計</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                
+                <div class="gallery-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;">
+                    
+                    <!-- 卡片 1 -->
+                    <div class="gallery-item">
+                        <div class="gallery-item-info" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div class="gallery-item-title" style="font-size: 15px; font-weight: 800; color: #1a1a1a;">【設計者】周珮鈺</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.4;">
+                                <div style="font-weight: 700; color: #333; margin-bottom: 2px;">品牌識別設計主題：</div>
+                                <div>NICHE NOOK 複合式早餐店品牌設計</div>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin-top: 4px; line-height: 1.5;">「在忙碌的城市角落，尋一處日常休息。」打造了喘息中休息、看見美好的餐飲空間。</p>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/d/1K5GztCVYre4GU6dx-Ue8kvYiy7-ATubJ" alt="NICHE NOOK 品牌識別">
+                    </div>
+
+                    <!-- 卡片 2 -->
+                    <div class="gallery-item">
+                        <div class="gallery-item-info" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div class="gallery-item-title" style="font-size: 15px; font-weight: 800; color: #1a1a1a;">【設計者】彭宇婷</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.4;">
+                                <div style="font-weight: 700; color: #333; margin-bottom: 2px;">品牌識別設計主題：</div>
+                                <div>tailtail 寵物用品高質感品牌設計</div>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin-top: 4px; line-height: 1.5;">TailTail 致力於將自然靈感與實用功能完美結合，為毛孩帶來舒適生活品質。</p>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/d/1Fz_4EEB3XKv_bQKXGGr12YfWl3TR--7q" alt="tailtail 寵物品牌">
+                    </div>
+
+                    <!-- 卡片 3 -->
+                    <div class="gallery-item">
+                        <div class="gallery-item-info" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div class="gallery-item-title" style="font-size: 15px; font-weight: 800; color: #1a1a1a;">【設計者】吳仲凡</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.4;">
+                                <div style="font-weight: 700; color: #333; margin-bottom: 2px;">品牌識別設計主題：</div>
+                                <div>UNMAPPED 品牌識別</div>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin-top: 4px; line-height: 1.5;">社會給予我們的引導與規範，UNMAPPED 走向未知的方向。</p>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/d/1gWVHvq5iymGFUjLU4XQyjCXTiqwtjzs7" alt="UNMAPPED 品牌識別">
+                    </div>
+
+                    <!-- 卡片 4 -->
+                    <div class="gallery-item">
+                        <div class="gallery-item-info" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div class="gallery-item-title" style="font-size: 15px; font-weight: 800; color: #1a1a1a;">【設計者】曹愛</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.4;">
+                                <div style="font-weight: 700; color: #333; margin-bottom: 2px;">品牌識別設計主題：</div>
+                                <div>肉刻一刻 日式燒肉店</div>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin-top: 4px; line-height: 1.5;">「燒肉一刻」讓客人能在碳火光影中尋找專屬於自己的時刻。</p>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/d/1UVZz4PFOaHl0k7MdtdlV8zgbmoLqkGV2" alt="肉刻一刻 品牌識別">
+                    </div>
+
+                    <!-- 卡片 5 -->
+                    <div class="gallery-item">
+                        <div class="gallery-item-info" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div class="gallery-item-title" style="font-size: 15px; font-weight: 800; color: #1a1a1a;">【設計者】劉芸㚬</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.4;">
+                                <div style="font-weight: 700; color: #333; margin-bottom: 2px;">品牌識別設計主題：</div>
+                                <div>陽美力健康餐盒品牌設計</div>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin-top: 4px; line-height: 1.5;">「陽美力」,讓健康餐盒融入生活中的飲食。</p>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/d/1mVhR-lZkqIN8q7dyF6syBVqfxqmfZa3I" alt="陽美力健康餐盒品牌設計">
+                    </div>
+
+                    <!-- 卡片 6 -->
+                    <div class="gallery-item">
+                        <div class="gallery-item-info" style="padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div class="gallery-item-title" style="font-size: 15px; font-weight: 800; color: #1a1a1a;">【設計者】廖詠婕</div>
+                            <div style="font-size: 13px; color: #666; line-height: 1.4;">
+                                <div style="font-weight: 700; color: #333; margin-bottom: 2px;">品牌識別設計主題：</div>
+                                <div>FOrX 美式漢堡店 品牌設計</div>
+                            </div>
+                            <p style="font-size: 12px; color: #555; margin-top: 4px; line-height: 1.5;">FOrX 為每一個不一樣的你而存在。雞、豬、魚都能成為你的信仰</p>
+                        </div>
+                        <img src="https://lh3.googleusercontent.com/d/1Z2KF_R0Z5Gni8SiOPQXheN7ZGaPOeAKp" alt="FOrX 美式漢堡店 ">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 6. 平面視覺設計 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>平面視覺設計</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                
+                <div class="gallery-grid grid-5-cols">
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1yYM_TXtblXJnZsWPr-sh0ZhFsgeTTq6N" alt="聖誕音樂會">
+                    </div>
+                      <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1TO-B3Isi5oyX5MGtNEg-AqBLOxsO5T5L" alt="畢業典禮">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1yoa0IHwTkvs8a1awkzhR5uRb5_fpVf3z" alt="舞動世新熱舞大賽">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1XY3g7trKrvV7-jrsR-UFOuhMg7L5zE9b" alt="青春無限音樂節">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1H8VqE8ybqW1ncwsahcZo1f8C9Wzkuc6a" alt="青春返校日">
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1IPmfVphg8GIYIMMoQm3thSOHHJeO7f0_" alt="音樂之父">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/17TEkew56wljpXPgnsbaIWWl3tBV4UQiM" alt="宿營">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1iYtCourSFMYZsEltz4Tp2n_9lkmwBtI8" alt="課外有情天">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1Ou7fg6_G5e_8FHNuuyafIb5kNEykuoun" alt="傑出人才">
+                    </div>
+                   <div class="gallery-item">
+                        <img src="https://lh3.googleusercontent.com/d/1qrr40JSBIIo-keQFPqNdLv9HJo-AG9VJ" alt="成長營">
+                    </div>
+
+                </div>
+                
+                <div class="gallery-caption">各式校園活動宣傳海報</div>
+            </div>
+
+            <!-- 活動周邊設計 -->
+            <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>活動周邊設計</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                
+                <!-- 使用獨立 CSS Grid，左、中、右三欄完美等高 -->
+                <div style="display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 16px; width: 100%;">
+                    
+                    <!-- 左欄：舞動世新 (正方形) + 課外大合照 (長方形) -->
+                    <div style="display: flex; flex-direction: column; gap: 16px; height: 100%;">
+                        <div class="gallery-item" style="flex: 1.1; overflow: hidden;">
+                            <img src="https://lh3.googleusercontent.com/d/12ALzr-O_rFFN5LjCRZa8fsPisDfDQnFC" alt="備出發 下一站課外">
+                        </div>
+                        <div class="gallery-item" style="flex: 0.9; overflow: hidden;">
+                            <img src="https://lh3.googleusercontent.com/d/1s_yIkmqP8qLqxY5SzKvpboUqauHZ-eHP" alt="課外有情天大合照">
+                        </div>
+                    </div>
+
+                    <!-- 中欄：下一站課外橫幅 + 雙相框並排 -->
+                    <div style="display: flex; flex-direction: column; gap: 16px; height: 100%;">
+                        <div class="gallery-item" style="flex: 1; overflow: hidden;">
+                            <img src="https://lh3.googleusercontent.com/d/1_rYkxxcHlmjAmlHeK0CionYQIIM_ecTf" alt="舞動世新熱舞大賽">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1;">
+                            <div class="gallery-item" style="overflow: hidden;">
+                                <img src="https://lh3.googleusercontent.com/d/1rc_4uxu71IydoOOmVFraNlR3Gqi4dZ0e" alt="設計相框 1">
+                            </div>
+                            <div class="gallery-item" style="overflow: hidden;">
+                                <img src="https://lh3.googleusercontent.com/d/1puc5pYyitg7cR7CwUz32EqVplAF0kplx" alt="設計相框 2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右欄：畢業典禮直框 -->
+                    <div style="display: flex; flex-direction: column; gap: 16px; height: 100%;">
+                        <div class="gallery-item" style="flex: 1; overflow: hidden;">
+                            <img src="https://lh3.googleusercontent.com/d/1ZL7smZfkO2x81IqOW5gAcocKEf5PgT1z" alt="乘風而起畢業典禮">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="gallery-caption" style="font-size: 18px; font-weight: 900; color: #1d50c3; margin-top: 25px; text-align: center;">
+                    各式校園活動周邊（帆布、背板、獎金牌、打卡拍照版、設計相框）
+                </div>
+            </div>
+
+            <!-- 7. 社群圖文 -->
+           <div class="white-box-container">
+                <div class="white-box-header">
+                    <h3>社群圖文</h3>
+                    <span class="brand-tag">LOOOOP 整合行銷團隊</span>
+                </div>
+                
+                <div class="case-title" style="margin-bottom: 24px;">第十一屆 世新大學 全台唯一公關營</div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; align-items: start;">
+                    
+                    <!-- 左側：活動宣傳海報 -->
+                    <div style="background: #fafafa; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px;">
+                        <h4 style="color: var(--brand-blue); font-size: 16px; margin-bottom: 16px; text-align: center;">【活動宣傳海報】</h4>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="gallery-item" style="aspect-ratio: 3/4;">
+                                <img src="https://lh3.googleusercontent.com/d/1RQ8uHuK3-_BZh9ZGcS3Unn0bIdyLShBM" alt="代號：伊甸" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 3/4;">
+                                <img src="https://lh3.googleusercontent.com/d/1964uYF-Lw-hzD_v3MdBw2MdzUHobghb-" alt="CODE: EDEN" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右側：前導片封面與角色卡 -->
+                    <div style="background: #fafafa; border: 1px solid var(--border-color); border-radius: 10px; padding: 20px;">
+                        <h4 style="color: var(--brand-blue); font-size: 16px; margin-bottom: 16px; text-align: center;">【前導片封面與ROLLCARD】</h4>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px;">
+                            <div class="gallery-item" style="aspect-ratio: 9/16; background: #000;">
+                                <img src="https://lh3.googleusercontent.com/d/1wcxJolJDZlqNw-K7aJ8Jdy_LjmrLBfuW" alt="生命之石" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 9/16; background: #000;">
+                                <img src="https://lh3.googleusercontent.com/d/1UVgL_5flzpYp3KgS37I2huvbMEYEAdXN" alt="荒蕪之地" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 9/16; background: #000;">
+                                <img src="https://lh3.googleusercontent.com/d/1NlgOMQrqn9dKLEsTAa81iLAxmbXC9j7F" alt="最終章" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
+                            <div class="gallery-item" style="aspect-ratio: 9/16; background: #fff;">
+                                <img src="https://lh3.googleusercontent.com/d/1qGX3zaWo0tMMwN70cGaKVf6WzspKY4f8" alt="ROLLCARD 1" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                            <div class="gallery-item" style="aspect-ratio: 9/16; background: #000;">
+                                <img src="https://lh3.googleusercontent.com/d/1jmt6soPVgpJocOTJ3zMu_812pBAPddeR" alt="ROLLCARD 2" style="width: 100%; height: 100%; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+    </section>
+
+    <!-- 5. 行銷成果與歷屆實績 -->
+    <section>
+        <div class="container">
+            <div class="section-tag">Track Record</div>
+            <h2 class="section-title">行銷成果與展覽實績</h2>
+
+            <h3 style="margin-bottom: 15px; color: var(--brand-blue);">上一屆《Ctrl C, Ctrl Me》宣傳成效亮點</h3>
+            <div class="stats-highlight">
+                <div class="stat-box">
+                    <div class="stat-number">806,372</div>
+                    <div class="stat-label">社群總觸及人次</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">270.99%</div>
+                    <div class="stat-label">貼文常態平均觸及率</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">6,823</div>
+                    <div class="stat-label">實體展覽觀展總人數</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">16 篇</div>
+                    <div class="stat-label">全年度媒體露出篇數</div>
+                </div>
+            </div>
+
+            <h3 style="margin: 40px 0 15px 0; color: var(--brand-blue);">歷屆畢製展間效益累積</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>成效項目</th>
+                            <th>第27屆《窺心室》</th>
+                            <th>第28屆《雜惑店》</th>
+                            <th>第29屆《遷徙年》</th>
+                            <th>第30屆《限時動態》</th>
+                            <th>第31屆《待速》</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>觀展總人數</strong></td>
+                            <td>306</td>
+                            <td>2,523</td>
+                            <td>5,021</td>
+                            <td>3,926</td>
+                            <td>6,004</td>
+                        </tr>
+                        <tr>
+                            <td><strong>粉專貼文總觸及數</strong></td>
+                            <td>24,774</td>
+                            <td>67,713</td>
+                            <td>66,000</td>
+                            <td>62,000</td>
+                            <td>199,979</td>
+                        </tr>
+                        <tr>
+                            <td><strong>粉專讚數提升</strong></td>
+                            <td>1,723</td>
+                            <td>250</td>
+                            <td>961</td>
+                            <td>410</td>
+                            <td>441</td>
+                        </tr>
+                        <tr>
+                            <td><strong>全年度媒體露出數</strong></td>
+                            <td>10</td>
+                            <td>12</td>
+                            <td>22</td>
+                            <td>12</td>
+                            <td>35</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">* 第27屆配合疫情政策限制觀展人數，展期僅一天。</p>
+        </div>
+    </section>
+
+    <!-- 6. 聯絡資訊區塊 -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-tag" style="text-align: center;">Contact Us</div>
+            <h2 class="section-title" style="text-align: center;">聯絡資訊</h2>
+            <div class="contact-box">
+                <div class="contact-header">
+                    <h3>團隊負責人</h3>
+                    <p>周珮鈺 | Betty ZHOU</p>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>行動電話 Mobile</h4>
+                        <p><a href="tel:0988398010" class="link-btn">📱 0988-398-010</a></p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Line ID</h4>
+                        <p>💬 <a href="https://line.me/ti/p/_ujQ-mTA6C" target="_blank" class="link-btn">short20040904 (點擊加 Line)</a></p>
+                    </div>
+                    <div class="info-item">
+                        <h4>聯絡信箱 Email</h4>
+                        <p>✉️ <a href="mailto:Loooop1313@gmail.com" class="link-btn">Loooop1313@gmail.com</a></p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Instagram</h4>
+                        <p>🌐 <a href="https://line.me/ti/p/_ujQ-mTA6C" target="_blank" class="link-btn">@zpy__0497 (點擊到主頁)</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="container">
+            <p><strong>LOOOOP 整合行銷團隊</strong> | 第33屆 世新大學公共關係暨廣告學系 畢業製作小組</p>
+            <p style="margin-top: 15px; color: #888; font-size: 12px;">© 2026 LOOOOP. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
